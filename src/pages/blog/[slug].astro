@@ -33,18 +33,27 @@ function stripHtml(html: string) {
 
 const description = post.excerpt?.trim() || stripHtml(post.content || "").slice(0, 155);
 
-const safeContent = sanitizeHtml(post.content || "", {
+const sanitizedContent = sanitizeHtml(post.content || "", {
   allowedTags: [
     "h2", "h3", "h4", "p", "a", "ul", "ol", "li",
     "strong", "em", "b", "i", "u", "s",
     "blockquote", "code", "pre", "img", "hr", "br",
+    "table", "thead", "tbody", "tfoot", "tr", "th", "td",
   ],
   allowedAttributes: {
     a: ["href", "target", "rel"],
     img: ["src", "alt", "title"],
+    th: ["colspan", "rowspan"],
+    td: ["colspan", "rowspan"],
   },
   allowedSchemes: ["http", "https", "mailto"],
 });
+
+// Wrap tables in a scrollable container so wide tables don't break mobile layout.
+// Safe to do after sanitizing: the only markup added is our own fixed wrapper.
+const safeContent = sanitizedContent
+  .replace(/<table/g, '<div class="table-wrap"><table')
+  .replace(/<\/table>/g, "</table></div>");
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -134,6 +143,12 @@ const articleSchema = {
     .post-content pre code { background:none; padding:0; color:inherit; }
     .post-content img { max-width:100%; border-radius:12px; margin:20px 0; }
     .post-content hr { border:none; border-top:2px solid var(--border); margin:32px 0; }
+    .post-content .table-wrap { overflow-x:auto; margin:0 0 22px; border:1.5px solid var(--border); border-radius:12px; }
+    .post-content table { border-collapse:collapse; width:100%; min-width:520px; font-size:15px; line-height:1.5; }
+    .post-content th, .post-content td { padding:12px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); }
+    .post-content th { background:var(--off-white); font-size:12px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); border-bottom:1.5px solid var(--border); }
+    .post-content tr:last-child td { border-bottom:none; }
+    .post-content td p, .post-content th p { margin:0; }
     .post-footer {
       margin-top: 32px; padding: 24px 32px; background: white;
       border: 1.5px solid var(--border); border-radius: 16px;

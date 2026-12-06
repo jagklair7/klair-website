@@ -4,6 +4,10 @@ import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
+import Table from '@tiptap/extension-table'
+import TableRow from '@tiptap/extension-table-row'
+import TableHeader from '@tiptap/extension-table-header'
+import TableCell from '@tiptap/extension-table-cell'
 import { supabase } from '../lib/supabase'
 import '../index.css'
 
@@ -59,6 +63,10 @@ function RichEditor({ value, onChange }) {
       Image.configure({ inline: false, allowBase64: false }),
       Link.configure({ openOnClick: false, autolink: true }),
       Placeholder.configure({ placeholder: 'Start writing your post…' }),
+      Table.configure({ resizable: false }),
+      TableRow,
+      TableHeader,
+      TableCell,
     ],
     content: value || '',
     onUpdate({ editor }) { onChange(editor.getHTML()) },
@@ -96,6 +104,8 @@ function RichEditor({ value, onChange }) {
   }, [editor])
 
   if (!editor) return null
+
+  const inTable = editor.isActive('table')
 
   return (
     <div className="rte">
@@ -149,6 +159,23 @@ function RichEditor({ value, onChange }) {
         <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFileSelected} />
         <div className="rte-sep" />
         <ToolBtn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Divider">—</ToolBtn>
+        <div className="rte-sep" />
+        <ToolBtn
+          onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
+          disabled={inTable}
+          title="Insert table (3×3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="15" height="15"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </ToolBtn>
+        {inTable && (
+          <>
+            <ToolBtn onClick={() => editor.chain().focus().addRowAfter().run()} title="Add row below">+Row</ToolBtn>
+            <ToolBtn onClick={() => editor.chain().focus().addColumnAfter().run()} title="Add column to the right">+Col</ToolBtn>
+            <ToolBtn onClick={() => editor.chain().focus().deleteRow().run()} title="Delete current row">−Row</ToolBtn>
+            <ToolBtn onClick={() => editor.chain().focus().deleteColumn().run()} title="Delete current column">−Col</ToolBtn>
+            <ToolBtn onClick={() => editor.chain().focus().toggleHeaderRow().run()} title="Toggle header row">Hdr</ToolBtn>
+            <ToolBtn onClick={() => editor.chain().focus().deleteTable().run()} title="Delete table">✕ Table</ToolBtn>
+          </>
+        )}
       </div>
       <EditorContent editor={editor} className="rte-content" />
     </div>
@@ -643,6 +670,12 @@ export default function AdminBlog() {
         .rte-content img{max-width:100%;border-radius:8px;margin:16px 0}
         .rte-content a{color:var(--burgundy);text-decoration:underline}
         .rte-content hr{border:none;border-top:2px solid var(--border);margin:24px 0}
+        .rte-content .tableWrapper{overflow-x:auto;margin:16px 0}
+        .rte-content table{border-collapse:collapse;width:100%;table-layout:fixed;margin:0}
+        .rte-content th,.rte-content td{border:1.5px solid var(--border);padding:8px 12px;vertical-align:top;text-align:left;position:relative;min-width:80px}
+        .rte-content th{background:var(--off-white);font-weight:700}
+        .rte-content td p,.rte-content th p{margin:0}
+        .rte-content .selectedCell:after{content:'';position:absolute;inset:0;background:rgba(124,28,46,0.12);pointer-events:none}
 
         .share-intro{background:white;border:1.5px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:28px}
         .share-intro__icon{font-size:36px;margin-bottom:10px}
