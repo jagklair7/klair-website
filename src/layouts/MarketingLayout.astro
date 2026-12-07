@@ -21,7 +21,18 @@ const {
 } = Astro.props;
 
 const siteUrl = "https://klair.ca";
-const canonicalUrl = new URL(path, siteUrl).toString();
+
+// Canonical URLs always use the trailing-slash form (e.g. /services/) so they
+// match the sitemap and Search Console. Paths that point at a file
+// (e.g. /sitemap.xml) are left as they are.
+function withTrailingSlash(p: string) {
+  const clean = p.split(/[?#]/)[0] || "/";
+  const lastSegment = clean.split("/").pop() || "";
+  if (clean.endsWith("/") || /\.[a-z0-9]+$/i.test(lastSegment)) return clean;
+  return `${clean}/`;
+}
+
+const canonicalUrl = new URL(withTrailingSlash(path), siteUrl).toString();
 const ogImage = image
   ? new URL(image, siteUrl).toString()
   : `${siteUrl}/images/klair-logo-share.png`;

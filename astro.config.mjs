@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://klair.ca',
+  trailingSlash: 'always',
   integrations: [
     react(),
     sitemap({
