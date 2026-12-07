@@ -1,16 +1,21 @@
 ---
 const currentPath = Astro.url.pathname;
 
+// Compare paths without the trailing slash so the active state works
+// whether the URL is /services or /services/
+const normalize = (p: string) => p.replace(/\/+$/, '') || '/';
+const activePath = normalize(currentPath);
+
 const navLinks = [
-  { label: 'Services',   href: '/services' },
-  { label: 'Products',   href: '/products' },
-  { label: 'Why Klair',  href: '/why-klair' },
-  { label: 'Blog',       href: '/blog' },
-  { label: 'Monitoring', href: '/login' },
-  { label: 'Contact',    href: '/contact' },
+  { label: 'Services',   href: '/services/' },
+  { label: 'Products',   href: '/products/' },
+  { label: 'Why Klair',  href: '/why-klair/' },
+  { label: 'Blog',       href: '/blog/' },
+  { label: 'Monitoring', href: '/login/' },
+  { label: 'Contact',    href: '/contact/' },
 ];
 
-const isHome = currentPath === '/';
+const isHome = activePath === '/';
 ---
 
 <style>
@@ -280,7 +285,7 @@ const isHome = currentPath === '/';
         <li>
           <a
             href={l.href}
-            class={`nav__link ${currentPath === l.href ? 'nav__link--active' : ''} ${l.href === '/login' ? 'nav__link--monitoring' : ''}`}
+            class={`nav__link ${activePath === normalize(l.href) ? 'nav__link--active' : ''} ${l.href === '/login/' ? 'nav__link--monitoring' : ''}`}
           >
             {l.label}
           </a>
@@ -289,7 +294,7 @@ const isHome = currentPath === '/';
     </ul>
 
     <div style="display: flex; align-items: center; gap: 12px;">
-      <a href="/contact" class="nav__cta">Get a Quote</a>
+      <a href="/contact/" class="nav__cta">Get a Quote</a>
       <button class="nav__hamburger" id="nav-hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -302,7 +307,7 @@ const isHome = currentPath === '/';
         <a href={l.href} class="nav__mobile-link">{l.label}</a>
       ))}
       <div class="nav__mobile-divider"></div>
-      <a href="/contact" class="nav__mobile-cta">Get a Quote</a>
+      <a href="/contact/" class="nav__mobile-cta">Get a Quote</a>
     </div>
   </div>
 </nav>

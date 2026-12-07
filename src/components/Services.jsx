@@ -7,6 +7,8 @@ export default function Services() {
       items: ['24/7 Monitoring', 'Helpdesk Support', 'Patch Management', 'Asset Tracking'],
       color: '#1a237e',
       muted: '#e8eaf6',
+      href: '/managed-it-services-edmonton/',
+      linkLabel: 'Managed IT services in Edmonton',
     },
     {
       icon: '🔒',
@@ -139,6 +141,15 @@ export default function Services() {
           border-radius: 100px;
           letter-spacing: 0.03em;
         }
+        .services__card-link {
+          display: inline-block;
+          margin-top: 20px;
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--burgundy);
+          text-decoration: none;
+        }
+        .services__card-link:hover { text-decoration: underline; }
         .services__cta {
           margin-top: 56px;
           background: linear-gradient(135deg, #0f172a 0%, #1a237e 60%, #7c1c2e 100%);
@@ -212,6 +223,11 @@ export default function Services() {
                     </span>
                   ))}
                 </div>
+                {s.href && (
+                  <a href={s.href} className="services__card-link">
+                    {s.linkLabel} →
+                  </a>
+                )}
               </div>
             ))}
           </div>
