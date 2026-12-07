@@ -254,3 +254,7 @@ const links = {
     </div>
   </div>
 </footer>
+<script>
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+</script>
