@@ -219,6 +219,14 @@
     font-size: 13px;
     color: rgba(255,255,255,0.7);
   }
+  .hero__card-link {
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .hero__card-link:hover {
+    color: white;
+    text-decoration: underline;
+  }
   .hero__card-dot {
     width: 6px; height: 6px;
     border-radius: 50%;
@@ -298,7 +306,7 @@
         <div class="hero__card-label">Managed IT Services</div>
         <div class="hero__card-title">Your IT. Handled.</div>
         <div class="hero__card-items">
-          <div class="hero__card-item"><div class="hero__card-dot" style="background: #9e2a3f;"></div>Network & Security</div>
+          <a href="/network-security-edmonton/" class="hero__card-item hero__card-link"><div class="hero__card-dot" style="background: #9e2a3f;"></div>Network & Security</a>
           <div class="hero__card-item"><div class="hero__card-dot" style="background: #283593;"></div>Cloud & Backup</div>
           <div class="hero__card-item"><div class="hero__card-dot" style="background: #9e2a3f;"></div>Helpdesk Support</div>
           <div class="hero__card-item"><div class="hero__card-dot" style="background: #283593;"></div>24/7 Monitoring</div>
@@ -318,7 +326,7 @@
       <div class="hero__card hero__card--badge">
         <div class="hero__badge-icon">🏆</div>
         <div class="hero__badge-text">Trusted MSP</div>
-        <div class="hero__badge-sub">Since 2008</div>
+        <div class="hero__badge-sub">Est. 2006</div>
       </div>
     </div>
   </div>

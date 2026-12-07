@@ -186,7 +186,7 @@ export default function TrustStrip() {
             <div className="trust__label">Certified Partners</div>
             <div className="trust__certified">
               <span className="trust__certified-text">Edmonton Based</span>
-              <span className="trust__certified-badge">Since 2008</span>
+              <span className="trust__certified-badge">Since 2006</span>
             </div>
             <div className="trust__label-line" />
           </div>
