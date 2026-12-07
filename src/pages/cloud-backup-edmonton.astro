@@ -1,0 +1,392 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+
+const siteUrl = "https://klair.ca";
+const pagePath = "/cloud-backup-edmonton/";
+
+const areas = [
+  "Edmonton",
+  "St. Albert",
+  "Sherwood Park",
+  "Spruce Grove",
+  "Leduc",
+  "Nisku",
+  "Fort Saskatchewan",
+];
+
+const cloud = [
+  {
+    title: "Microsoft 365 setup and management",
+    text: "Email, Teams, OneDrive and SharePoint set up properly, with licences and settings managed so your team always has what it needs.",
+  },
+  {
+    title: "Cloud migration",
+    text: "Email, files and applications moved to the cloud in planned steps, with minimal disruption to your day-to-day work.",
+  },
+  {
+    title: "File sharing and collaboration",
+    text: "Shared files organized so the right people can reach them from the office, at home or on the road, and the wrong people can't.",
+  },
+  {
+    title: "User and access management",
+    text: "New staff set up quickly, departing staff locked out promptly, and multi-factor authentication turned on for everyone.",
+  },
+  {
+    title: "Remote and hybrid work",
+    text: "Secure access to your files and systems from anywhere, without relying on one computer in the back office.",
+  },
+  {
+    title: "Licence and cost review",
+    text: "A look at what you're paying for in the cloud, so you're not covering licences or services nobody uses.",
+  },
+];
+
+const backup = [
+  {
+    title: "Automated backups",
+    text: "Backups that run on a schedule without anyone remembering to start them, with alerts when something fails.",
+  },
+  {
+    title: "Microsoft 365 backup",
+    text: "Your email, OneDrive, SharePoint and Teams data protected separately, so a deleted mailbox or a ransomware attack isn't the end of the story.",
+  },
+  {
+    title: "Server and computer backup",
+    text: "Servers, workstations and important business data covered, whether they sit in your office or in the cloud.",
+  },
+  {
+    title: "Offsite copies",
+    text: "At least one copy of your data stored away from your office, so a fire, flood or theft doesn't take your backups with it.",
+  },
+  {
+    title: "Disaster recovery planning",
+    text: "A written plan for what gets restored first, how long it should take and who does what if something goes wrong.",
+  },
+  {
+    title: "Recovery testing",
+    text: "Regular test restores, so you find out your backups work before the day you actually need them.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Small offices",
+    text: "Teams of 5 to 50 who live in email, shared files and accounting or client software, and can't afford to lose either their data or a day of work.",
+  },
+  {
+    title: "Hotels and hospitality",
+    text: "Reservation, booking and back-office data that has to stay available and recoverable, with staff accounts managed safely as people come and go.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What's included in cloud and backup services?",
+    a: "On the cloud side, we handle Microsoft 365, migrations, file sharing and user access. On the backup side, we set up automated backups, keep copies offsite, plan for disaster recovery and test restores. You can have either part on its own or both together.",
+  },
+  {
+    q: "How much do cloud and backup services cost?",
+    a: "It depends on how many users you have, how much data you need to protect and how quickly you need to recover, so we quote each business individually. Call us at 780-265-0042 and we'll talk through your setup and give you a clear price.",
+  },
+  {
+    q: "Doesn't Microsoft 365 already back up my data?",
+    a: "Microsoft keeps its service running, but protecting your own data from accidental deletion, ransomware or a compromised account is your responsibility. A separate backup of your email and files gives you a way back if something goes wrong.",
+  },
+  {
+    q: "How often are backups made, and how fast can we recover?",
+    a: "Both depend on how your business works. We agree on how much data loss and downtime you can tolerate, then set up backups and recovery to match, and we test restores to confirm it works.",
+  },
+  {
+    q: "Can you move us to the cloud without disrupting our work?",
+    a: "Yes. We plan migrations around your schedule, move things in stages and do the sensitive steps outside business hours where we can, so your team keeps working.",
+  },
+  {
+    q: "Which areas do you serve?",
+    a: "We're based in Edmonton and support businesses across the Edmonton region, including St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Fort Saskatchewan.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Give us a call. We'll have a short conversation about what you're running today and what you can't afford to lose, then follow up with a recommendation and a written quote.",
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Cloud and Backup Services in Edmonton",
+  "serviceType": "Cloud services and data backup",
+  "url": `${siteUrl}${pagePath}`,
+  "description": "Microsoft 365 management, cloud migration, automated backup and disaster recovery for small offices and hospitality businesses in Edmonton and the surrounding region.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Klair Computer",
+    "url": siteUrl,
+    "telephone": "+1-780-265-0042",
+    "email": "info@klair.ca",
+  },
+  "areaServed": areas.map((name) => ({
+    "@type": "City",
+    "name": name,
+    "containedInPlace": { "@type": "State", "name": "Alberta" },
+  })),
+};
+---
+
+<MarketingLayout
+  title="Cloud and Backup Services in Edmonton"
+  description="Cloud and backup services for Edmonton small offices and hotels: Microsoft 365, cloud migration, automated backup and disaster recovery. Call Klair Computer for pricing."
+  path={pagePath}
+>
+  <style>
+    .cb-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1040 50%, #3b0a1e 100%);
+      padding: 130px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cb-hero__inner { max-width: 900px; margin: 0 auto; position: relative; }
+    .cb-hero__eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-bottom: 18px;
+    }
+    .cb-hero__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 5.5vw, 56px);
+      color: white; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 20px;
+    }
+    .cb-hero__sub {
+      font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78);
+      max-width: 680px; margin-bottom: 32px;
+    }
+    .cb-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .cb-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 26px; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: opacity 0.15s, border-color 0.15s;
+    }
+    .cb-btn--primary { background: var(--burgundy); color: white; }
+    .cb-btn--primary:hover { opacity: 0.9; }
+    .cb-btn--ghost { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.35); }
+    .cb-btn--ghost:hover { border-color: white; }
+
+    .cb-section { padding: 72px 24px; background: var(--off-white); }
+    .cb-section--white { background: white; }
+    .cb-section__inner { max-width: 1000px; margin: 0 auto; }
+    .cb-section__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 4vw, 36px);
+      color: var(--dark); letter-spacing: -0.01em; margin-bottom: 14px;
+    }
+    .cb-section__lead {
+      font-size: 17px; line-height: 1.75; color: var(--muted);
+      max-width: 720px; margin-bottom: 36px;
+    }
+
+    .cb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cb-grid--two { grid-template-columns: repeat(2, 1fr); }
+    .cb-card {
+      background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 26px;
+    }
+    .cb-section--white .cb-card { background: var(--off-white); }
+    .cb-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .cb-card p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+
+    .cb-areas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .cb-area {
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: var(--off-white); border: 1.5px solid var(--border); color: var(--dark);
+    }
+    .cb-note { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 720px; }
+    .cb-note a { color: var(--burgundy); font-weight: 600; text-decoration: underline; }
+
+    .cb-partners { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .cb-partner {
+      padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      background: white; border: 1.5px solid var(--border); color: var(--dark);
+    }
+
+    .cb-faq { display: flex; flex-direction: column; gap: 12px; max-width: 800px; }
+    .cb-faq details {
+      background: white; border: 1.5px solid var(--border); border-radius: 14px; padding: 0 22px;
+    }
+    .cb-faq summary {
+      cursor: pointer; list-style: none; padding: 18px 0;
+      font-size: 16px; font-weight: 700; color: var(--dark);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .cb-faq summary::-webkit-details-marker { display: none; }
+    .cb-faq summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--burgundy); }
+    .cb-faq details[open] summary::after { content: '\2212'; }
+    .cb-faq details p { font-size: 15px; line-height: 1.75; color: var(--muted); padding-bottom: 18px; margin: 0; }
+    .cb-faq details a { color: var(--burgundy); font-weight: 600; text-decoration: underline; }
+
+    .cb-cta {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1040 50%, #3b0a1e 100%);
+      padding: 72px 24px; text-align: center;
+    }
+    .cb-cta__inner { max-width: 640px; margin: 0 auto; }
+    .cb-cta__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 4vw, 38px); color: white; margin-bottom: 14px; letter-spacing: -0.01em;
+    }
+    .cb-cta__text { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+    .cb-cta__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .cb-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .cb-hero { padding: 110px 20px 56px; }
+      .cb-hero__sub { font-size: 16px; }
+      .cb-section { padding: 52px 20px; }
+      .cb-grid, .cb-grid--two { grid-template-columns: 1fr; }
+      .cb-cta { padding: 56px 20px; }
+      .cb-btn { width: 100%; }
+    }
+  </style>
+
+  <section class="cb-hero">
+    <div class="cb-hero__inner">
+      <div class="cb-hero__eyebrow">Established in Edmonton, 2006</div>
+      <h1 class="cb-hero__title">Cloud &amp; Backup Services in Edmonton</h1>
+      <p class="cb-hero__sub">
+        Microsoft 365, cloud migration and automated backup for small offices and hospitality
+        businesses across the Edmonton region. Your data stays available, protected and recoverable.
+      </p>
+      <div class="cb-hero__actions">
+        <a href="tel:+17802650042" class="cb-btn cb-btn--primary">Call for pricing: 780-265-0042</a>
+        <a href="/contact/" class="cb-btn cb-btn--ghost">Send us a message</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-section">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Who we help</h2>
+      <p class="cb-section__lead">
+        We focus on businesses that depend on their data and cloud tools every day but don't have
+        an IT department of their own.
+      </p>
+      <div class="cb-grid cb-grid--two">
+        {audiences.map((item) => (
+          <div class="cb-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-section cb-section--white">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Cloud services</h2>
+      <p class="cb-section__lead">
+        The cloud should make your work easier, not add another thing to worry about. We set it up
+        properly, move you over carefully and keep it running smoothly.
+      </p>
+      <div class="cb-grid">
+        {cloud.map((item) => (
+          <div class="cb-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-section">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Backup and disaster recovery</h2>
+      <p class="cb-section__lead">
+        A backup only counts if you can restore from it. We make sure your data is copied
+        automatically, stored away from your office and tested regularly.
+      </p>
+      <div class="cb-grid">
+        {backup.map((item) => (
+          <div class="cb-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-section cb-section--white">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">What does it cost?</h2>
+      <p class="cb-section__lead">
+        Every business is different, so we price each job individually. The number of users, the
+        amount of data you need to protect and how quickly you need to recover all affect the cost.
+      </p>
+      <p class="cb-note">
+        Call <a href="tel:+17802650042">780-265-0042</a> and we'll talk through your setup and give you
+        a clear price, or <a href="/contact/">send us a message</a> and we'll get back to you.
+      </p>
+    </div>
+  </section>
+
+  <section class="cb-section">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Serving the Edmonton region</h2>
+      <p class="cb-section__lead">
+        We're based in Edmonton and support businesses across the surrounding area.
+      </p>
+      <div class="cb-areas">
+        {areas.map((area) => <span class="cb-area">{area}</span>)}
+      </div>
+      <p class="cb-note">
+        Support is available Monday to Friday, 8:00 a.m. to 5:00 p.m., with weekend on-call support available.
+        Looking for ongoing support for your whole team? See our{" "}
+        <a href="/managed-it-services-edmonton/">managed IT services in Edmonton</a>, or our{" "}
+        <a href="/network-security-edmonton/">network and security services</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="cb-section cb-section--white">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Certified partners</h2>
+      <p class="cb-section__lead">
+        Klair Computer is a certified partner of leading technology vendors, so the products we
+        recommend and support are ones we're trained to work with.
+      </p>
+      <div class="cb-partners">
+        <span class="cb-partner">Microsoft</span>
+        <span class="cb-partner">Trend Micro</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-section">
+    <div class="cb-section__inner">
+      <h2 class="cb-section__title">Frequently asked questions</h2>
+      <div class="cb-faq">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cb-cta">
+    <div class="cb-cta__inner">
+      <h2 class="cb-cta__title">Let's talk about your data</h2>
+      <p class="cb-cta__text">
+        Call us for pricing. We'll listen to what you can't afford to lose and give you a clear, written quote.
+      </p>
+      <div class="cb-cta__actions">
+        <a href="tel:+17802650042" class="cb-btn cb-btn--primary">Call 780-265-0042</a>
+        <a href="mailto:info@klair.ca" class="cb-btn cb-btn--ghost">info@klair.ca</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</MarketingLayout>
