@@ -1,0 +1,309 @@
+---
+import MarketingLayout from "../layouts/MarketingLayout.astro";
+
+const siteUrl = "https://klair.ca";
+const pagePath = "/managed-it-services-edmonton/";
+
+const areas = [
+  "Edmonton",
+  "St. Albert",
+  "Sherwood Park",
+  "Spruce Grove",
+  "Leduc",
+  "Nisku",
+  "Fort Saskatchewan",
+];
+
+const included = [
+  {
+    title: "Help desk and remote support",
+    text: "One place for your team to get help with computers, accounts, printers and software, so small problems don't turn into lost afternoons.",
+  },
+  {
+    title: "Monitoring and patching",
+    text: "We keep an eye on your computers, servers and network equipment, and keep Windows, Microsoft 365 and other software up to date.",
+  },
+  {
+    title: "Cybersecurity",
+    text: "Endpoint protection, email filtering and multi-factor authentication, set up properly and kept current.",
+  },
+  {
+    title: "Backup and recovery",
+    text: "Your business data backed up and recovery tested, so you know it works before you need it.",
+  },
+  {
+    title: "Microsoft 365 and cloud",
+    text: "Setup, user management, security settings and migrations for Microsoft 365 and other cloud services.",
+  },
+  {
+    title: "Planning and advice",
+    text: "Practical guidance on upgrades, budgets and equipment, backed by our partnerships with Cisco, Brother and Xerox.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What are managed IT services?",
+    a: "Managed IT means a provider takes ongoing responsibility for your technology for a predictable monthly fee, instead of you calling someone only when something breaks. That covers support for your staff, monitoring, updates, security and backups.",
+  },
+  {
+    q: "How much do managed IT services cost in Edmonton?",
+    a: "Published Canadian pricing mostly falls between $100 and $250 per user per month, depending on how much security and support is included. Your exact price depends on your team size, devices and the level of service you need. Our guide to managed IT costs for a 10-person Alberta office breaks it down in detail.",
+  },
+  {
+    q: "Which areas do you serve?",
+    a: "We're based in Edmonton and support businesses across the Edmonton region, including St. Albert, Sherwood Park, Spruce Grove, Leduc, Nisku and Fort Saskatchewan.",
+  },
+  {
+    q: "Do you offer after-hours support?",
+    a: "Our regular hours are Monday to Friday, 8:00 a.m. to 5:00 p.m., and weekend on-call support is available. Contact us to talk through what coverage would suit your business.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Get in touch and we'll have a short conversation about your team and what you're running today. From there we'll put together a written quote so you can compare it against any other provider.",
+  },
+];
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Managed IT Services in Edmonton",
+  "serviceType": "Managed IT services",
+  "url": `${siteUrl}${pagePath}`,
+  "description": "Managed IT support, monitoring, cybersecurity, backup and cloud services for businesses in Edmonton and the surrounding region.",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Klair Computer",
+    "url": siteUrl,
+    "telephone": "+1-780-265-0042",
+    "email": "info@klair.ca",
+  },
+  "areaServed": areas.map((name) => ({
+    "@type": "City",
+    "name": name,
+    "containedInPlace": { "@type": "State", "name": "Alberta" },
+  })),
+};
+---
+
+<MarketingLayout
+  title="Managed IT Services in Edmonton"
+  description="Managed IT services for Edmonton businesses: support, monitoring, cybersecurity and cloud for one monthly fee. Request a quote from Klair Computer."
+  path={pagePath}
+>
+  <style>
+    .mit-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1040 50%, #3b0a1e 100%);
+      padding: 130px 24px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mit-hero__inner { max-width: 900px; margin: 0 auto; position: relative; }
+    .mit-hero__eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-bottom: 18px;
+    }
+    .mit-hero__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 5.5vw, 56px);
+      color: white; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 20px;
+    }
+    .mit-hero__sub {
+      font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78);
+      max-width: 680px; margin-bottom: 32px;
+    }
+    .mit-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mit-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 26px; border-radius: 10px;
+      font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+      text-decoration: none; transition: opacity 0.15s, border-color 0.15s;
+    }
+    .mit-btn--primary { background: var(--burgundy); color: white; }
+    .mit-btn--primary:hover { opacity: 0.9; }
+    .mit-btn--ghost { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.35); }
+    .mit-btn--ghost:hover { border-color: white; }
+
+    .mit-section { padding: 72px 24px; background: var(--off-white); }
+    .mit-section--white { background: white; }
+    .mit-section__inner { max-width: 1000px; margin: 0 auto; }
+    .mit-section__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 4vw, 36px);
+      color: var(--dark); letter-spacing: -0.01em; margin-bottom: 14px;
+    }
+    .mit-section__lead {
+      font-size: 17px; line-height: 1.75; color: var(--muted);
+      max-width: 720px; margin-bottom: 36px;
+    }
+
+    .mit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .mit-card {
+      background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 26px;
+    }
+    .mit-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .mit-card p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+
+    .mit-areas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .mit-area {
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: var(--off-white); border: 1.5px solid var(--border); color: var(--dark);
+    }
+    .mit-note { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 720px; }
+    .mit-note a { color: var(--burgundy); font-weight: 600; text-decoration: underline; }
+
+    .mit-partners { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .mit-partner {
+      padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      background: white; border: 1.5px solid var(--border); color: var(--dark);
+    }
+
+    .mit-faq { display: flex; flex-direction: column; gap: 12px; max-width: 800px; }
+    .mit-faq details {
+      background: white; border: 1.5px solid var(--border); border-radius: 14px; padding: 0 22px;
+    }
+    .mit-faq summary {
+      cursor: pointer; list-style: none; padding: 18px 0;
+      font-size: 16px; font-weight: 700; color: var(--dark);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .mit-faq summary::-webkit-details-marker { display: none; }
+    .mit-faq summary::after { content: '+'; font-size: 22px; font-weight: 400; color: var(--burgundy); }
+    .mit-faq details[open] summary::after { content: '\\2212'; }
+    .mit-faq details p { font-size: 15px; line-height: 1.75; color: var(--muted); padding-bottom: 18px; margin: 0; }
+    .mit-faq details a { color: var(--burgundy); font-weight: 600; text-decoration: underline; }
+
+    .mit-cta {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1040 50%, #3b0a1e 100%);
+      padding: 72px 24px; text-align: center;
+    }
+    .mit-cta__inner { max-width: 640px; margin: 0 auto; }
+    .mit-cta__title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(26px, 4vw, 38px); color: white; margin-bottom: 14px; letter-spacing: -0.01em;
+    }
+    .mit-cta__text { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+    .mit-cta__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .mit-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .mit-hero { padding: 110px 20px 56px; }
+      .mit-hero__sub { font-size: 16px; }
+      .mit-section { padding: 52px 20px; }
+      .mit-grid { grid-template-columns: 1fr; }
+      .mit-cta { padding: 56px 20px; }
+      .mit-btn { width: 100%; }
+    }
+  </style>
+
+  <section class="mit-hero">
+    <div class="mit-hero__inner">
+      <div class="mit-hero__eyebrow">Edmonton, Alberta</div>
+      <h1 class="mit-hero__title">Managed IT Services in Edmonton</h1>
+      <p class="mit-hero__sub">
+        Support, monitoring, cybersecurity and cloud services for businesses across the Edmonton region,
+        for one predictable monthly fee. Local, certified and easy to reach.
+      </p>
+      <div class="mit-hero__actions">
+        <a href="/contact/" class="mit-btn mit-btn--primary">Request a quote</a>
+        <a href="tel:+17802650042" class="mit-btn mit-btn--ghost">Call 780-265-0042</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mit-section">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">What managed IT covers</h2>
+      <p class="mit-section__lead">
+        Instead of calling someone when something breaks, you have a team responsible for keeping
+        your technology running and secure. Here's what that typically includes.
+      </p>
+      <div class="mit-grid">
+        {included.map((item) => (
+          <div class="mit-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mit-section mit-section--white">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">Serving the Edmonton region</h2>
+      <p class="mit-section__lead">
+        We're based in Edmonton and support businesses across the surrounding area.
+      </p>
+      <div class="mit-areas">
+        {areas.map((area) => <span class="mit-area">{area}</span>)}
+      </div>
+      <p class="mit-note">
+        Support is available Monday to Friday, 8:00 a.m. to 5:00 p.m., with weekend on-call support available.
+      </p>
+    </div>
+  </section>
+
+  <section class="mit-section">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">What does it cost?</h2>
+      <p class="mit-section__lead">
+        Pricing depends on the number of people, the devices you use and how much security and support
+        you need. Most published Canadian pricing falls between $100 and $250 per user per month.
+      </p>
+      <p class="mit-note">
+        For a detailed breakdown, read
+        <a href="/blog/what-does-managed-it-cost-for-a-10-person-office-in-alberta/">what managed IT costs for a 10-person office in Alberta</a>,
+        or <a href="/contact/">contact us</a> for a written quote based on your own setup.
+      </p>
+    </div>
+  </section>
+
+  <section class="mit-section mit-section--white">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">Certified partners</h2>
+      <p class="mit-section__lead">
+        Klair Computer is a certified partner of leading technology vendors, so the products we
+        recommend and support are ones we're trained to work with.
+      </p>
+      <div class="mit-partners">
+        <span class="mit-partner">Microsoft</span>
+        <span class="mit-partner">Cisco</span>
+        <span class="mit-partner">Trend Micro</span>
+        <span class="mit-partner">Brother</span>
+        <span class="mit-partner">Xerox</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mit-section">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">Frequently asked questions</h2>
+      <div class="mit-faq">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mit-cta">
+    <div class="mit-cta__inner">
+      <h2 class="mit-cta__title">Let's talk about your IT</h2>
+      <p class="mit-cta__text">
+        Tell us about your team and we'll put together a clear, written quote with no obligation.
+      </p>
+      <div class="mit-cta__actions">
+        <a href="/contact/" class="mit-btn mit-btn--primary">Request a quote</a>
+        <a href="mailto:info@klair.ca" class="mit-btn mit-btn--ghost">info@klair.ca</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</MarketingLayout>
