@@ -10,6 +10,10 @@ export interface Props {
   path?: string;
   image?: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  titleSuffix?: boolean;
 }
 
 const {
@@ -18,9 +22,17 @@ const {
   path = Astro.url.pathname,
   image,
   noindex = false,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  titleSuffix = true,
 } = Astro.props;
 
 const siteUrl = "https://klair.ca";
+
+// Full page title. Pages keep the " | Klair Computer" suffix by default;
+// blog posts pass titleSuffix={false} so long titles aren't truncated in search results.
+const fullTitle = titleSuffix ? `${title} | Klair Computer` : title;
 
 // Canonical URLs always use the trailing-slash form (e.g. /services/) so they
 // match the sitemap and Search Console. Paths that point at a file
@@ -80,21 +92,27 @@ const localBusinessSchema = {
       crossorigin
     />
 
-    <link rel="icon" type="image/png" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <title>{title} | Klair Computer</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} | Klair Computer`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    {ogType === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {ogType === "article" && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | Klair Computer`} />
+    <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 

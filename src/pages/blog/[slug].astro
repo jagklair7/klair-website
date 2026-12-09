@@ -31,7 +31,15 @@ function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-const description = post.excerpt?.trim() || stripHtml(post.content || "").slice(0, 155);
+// Removes wrapping double quotes (straight or curly) that sometimes get saved
+// into the excerpt field, so they don't end up in meta tags and JSON-LD.
+function cleanText(text: string) {
+  return text.trim().replace(/^["\u201C\u201D]+|["\u201C\u201D]+$/g, "").trim();
+}
+
+const description = cleanText(
+  post.excerpt?.trim() || stripHtml(post.content || "").slice(0, 155)
+);
 
 const sanitizedContent = sanitizeHtml(post.content || "", {
   allowedTags: [
@@ -49,9 +57,17 @@ const sanitizedContent = sanitizeHtml(post.content || "", {
   allowedSchemes: ["http", "https", "mailto"],
 });
 
+// Tiptap saves the first table row as <td>. Promote it to <th> so tables get a
+// real header row (accessibility + styling). Tables that already use <thead>/<th> are untouched.
+const withHeaderRow = sanitizedContent.replace(
+  /(<table[^>]*>\s*(?:<tbody>\s*)?<tr[^>]*>)([\s\S]*?)(<\/tr>)/g,
+  (_match, open: string, cells: string, close: string) =>
+    open + cells.replace(/<td/g, "<th").replace(/<\/td>/g, "</th>") + close
+);
+
 // Wrap tables in a scrollable container so wide tables don't break mobile layout.
 // Safe to do after sanitizing: the only markup added is our own fixed wrapper.
-const safeContent = sanitizedContent
+const safeContent = withHeaderRow
   .replace(/<table/g, '<div class="table-wrap"><table')
   .replace(/<\/table>/g, "</table></div>");
 
@@ -77,7 +93,7 @@ const articleSchema = {
   "dateModified": post.updated_at || post.created_at,
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": `${siteUrl}/blog/${post.slug}`
+    "@id": `${siteUrl}/blog/${post.slug}/`
   }
 };
 ---
@@ -85,8 +101,12 @@ const articleSchema = {
 <MarketingLayout
   title={post.title}
   description={description}
-  path={`/blog/${post.slug}`}
+  path={`/blog/${post.slug}/`}
   image={post.cover_url}
+  ogType="article"
+  publishedTime={post.created_at}
+  modifiedTime={post.updated_at || post.created_at}
+  titleSuffix={false}
 >
   <style>
     .post-hero {
