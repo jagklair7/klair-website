@@ -13,11 +13,16 @@ const LASTMOD = {
 export default defineConfig({
   site: 'https://klair.ca',
   trailingSlash: 'always',
+  // Short, permanent URL for QR codes and invoices. Change the target here
+  // if the Google review link ever changes; printed QR codes keep working.
+  redirects: {
+    '/review': 'https://g.page/r/Cdx1ZJ-VFj7EEBM/review', // PLACEHOLDER: paste your real Google review link
+  },
   integrations: [
     react(),
     sitemap({
       filter: (page) => {
-        const excluded = ['admin-blog', 'dashboard', 'dashboard-demo', 'login', 'monitoring-live'];
+        const excluded = ['admin-blog', 'dashboard', 'dashboard-demo', 'login', 'monitoring-live', 'review'];
         const path = new URL(page).pathname.replace(/^\/|\/$/g, ''); // strip leading/trailing slash
         return !excluded.includes(path);
       },
