@@ -110,6 +110,19 @@ const faqs = [
   },
 ];
 
+const related = [
+  {
+    title: "What Does Managed IT Cost for a 10-Person Office in Alberta?",
+    text: "Wondering whether an all-inclusive plan is worth it? See typical monthly pricing and how it compares with pay-as-you-go support.",
+    href: "/blog/what-does-managed-it-cost-for-a-10-person-office-in-alberta/",
+  },
+  {
+    title: "Choosing Between Microsoft 365 and Google Workspace for Alberta Businesses",
+    text: "Setting up email and office software? An industry-by-industry look at which suite fits Alberta businesses.",
+    href: "/blog/choosing-between-microsoft-365-and-google-workspace-for-alberta-businesses/",
+  },
+];
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -191,6 +204,12 @@ const serviceSchema = {
     .sm-section--white .sm-card { background: var(--off-white); }
     .sm-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
     .sm-card p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .sm-card--link { display: block; text-decoration: none; transition: border-color 0.15s; }
+    .sm-card--link:hover { border-color: var(--burgundy); }
+    .sm-card__more {
+      display: inline-block; margin-top: 14px;
+      font-size: 14px; font-weight: 700; color: var(--burgundy);
+    }
 
     .sm-areas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .sm-area {
@@ -372,6 +391,24 @@ const serviceSchema = {
             <summary>{item.q}</summary>
             <p>{item.a}</p>
           </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sm-section sm-section--white">
+    <div class="sm-section__inner">
+      <h2 class="sm-section__title">Related reading</h2>
+      <p class="sm-section__lead">
+        Guides from our blog for Alberta businesses weighing their IT options.
+      </p>
+      <div class="sm-grid sm-grid--two">
+        {related.map((item) => (
+          <a href={item.href} class="sm-card sm-card--link">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="sm-card__more">Read the guide &rarr;</span>
+          </a>
         ))}
       </div>
     </div>

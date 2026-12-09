@@ -64,6 +64,19 @@ const faqs = [
   },
 ];
 
+const related = [
+  {
+    title: "What Does Managed IT Cost for a 10-Person Office in Alberta?",
+    text: "Typical monthly pricing, what's included, what drives the price and what to ask before you sign.",
+    href: "/blog/what-does-managed-it-cost-for-a-10-person-office-in-alberta/",
+  },
+  {
+    title: "Choosing Between Microsoft 365 and Google Workspace for Alberta Businesses",
+    text: "An industry-by-industry look at which productivity suite fits, from agriculture to hospitality.",
+    href: "/blog/choosing-between-microsoft-365-and-google-workspace-for-alberta-businesses/",
+  },
+];
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -138,11 +151,19 @@ const serviceSchema = {
     }
 
     .mit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .mit-grid--two { grid-template-columns: repeat(2, 1fr); }
     .mit-card {
       background: white; border: 1.5px solid var(--border); border-radius: 16px; padding: 26px;
     }
+    .mit-section--white .mit-card { background: var(--off-white); }
     .mit-card h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
     .mit-card p { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .mit-card--link { display: block; text-decoration: none; transition: border-color 0.15s; }
+    .mit-card--link:hover { border-color: var(--burgundy); }
+    .mit-card__more {
+      display: inline-block; margin-top: 14px;
+      font-size: 14px; font-weight: 700; color: var(--burgundy);
+    }
 
     .mit-areas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
     .mit-area {
@@ -192,7 +213,7 @@ const serviceSchema = {
       .mit-hero { padding: 110px 20px 56px; }
       .mit-hero__sub { font-size: 16px; }
       .mit-section { padding: 52px 20px; }
-      .mit-grid { grid-template-columns: 1fr; }
+      .mit-grid, .mit-grid--two { grid-template-columns: 1fr; }
       .mit-cta { padding: 56px 20px; }
       .mit-btn { width: 100%; }
     }
@@ -287,6 +308,24 @@ const serviceSchema = {
             <summary>{item.q}</summary>
             <p>{item.a}</p>
           </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mit-section mit-section--white">
+    <div class="mit-section__inner">
+      <h2 class="mit-section__title">Related reading</h2>
+      <p class="mit-section__lead">
+        Guides from our blog on pricing and choosing IT services for Alberta businesses.
+      </p>
+      <div class="mit-grid mit-grid--two">
+        {related.map((item) => (
+          <a href={item.href} class="mit-card mit-card--link">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span class="mit-card__more">Read the guide &rarr;</span>
+          </a>
         ))}
       </div>
     </div>
